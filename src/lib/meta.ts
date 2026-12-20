@@ -2,7 +2,10 @@
  * Meta Pixel（ブラウザ側）。ID が空の間は何も読み込まない・送らない。
  * サーバー側（CAPI）は lib/meta-capi.ts。同じイベントは同じ eventID を付けて、Meta 側で二重に数えないようにする
  */
-export const META_PIXEL_ID = '948193891474180'
+// 2026-12-19 から空にして、AiKano からは Meta に何も送らない（ピクセルもサーバーの CAPI も）。
+// 948193891474180 のデータセットは、AiKano の広告アカウントで回しているマチ恋の広告に使っていて、マチ恋のデータだけにするため
+//（AiKano の分が混ざると、マチ恋の広告がそれで学習してしまう。マチ恋はサーバーから登録・課金だけを送っている）
+export const META_PIXEL_ID: string = ''
 
 /** 購入ダイアログ・決済ページを開いた: ブラウザの Pixel とサーバー（CAPI）に同じ eventID で InitiateCheckout を送る */
 export function trackViewCheckout() {
